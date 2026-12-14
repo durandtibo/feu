@@ -11,9 +11,9 @@ PYPROJECT = Path(__file__).parents[2] / "pyproject.toml"
 ############################
 
 
-def test_all_extra_is_union_of_the_other_extras() -> None:
+def test_all_extra_references_the_other_extras() -> None:
     # uv reads the extras of a source distribution from pyproject.toml, so
-    # `all` must be declared there and not be added by a build hook.
+    # `all` must be listed there, even though the build hook generates it.
     extras = tomllib.loads(PYPROJECT.read_text())["project"]["optional-dependencies"]
-    others = {dep for name, deps in extras.items() if name != "all" for dep in deps}
-    assert extras.get("all") == sorted(others)
+    names = ",".join(sorted(name for name in extras if name != "all"))
+    assert extras.get("all") == [f"feu[{names}]"]
