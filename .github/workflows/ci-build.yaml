@@ -96,9 +96,7 @@ jobs:
         shell: bash
         env:
           DIST_PATH: ${{ matrix.dist-type == 'wheel' && steps.verify.outputs.wheel-path || steps.verify.outputs.sdist-path }}
-          # uv does not see the `all` extra of the sdist: it is added by a build
-          # hook and is missing from the static metadata of pyproject.toml.
-          PACKAGE_EXTRA: ${{ matrix.dist-type == 'wheel' && 'all' || '' }}
+          PACKAGE_EXTRA: all
         # The action installs the package in its own virtual environments, so
         # the artifact it built is installed again to run the checks.
         run: |
