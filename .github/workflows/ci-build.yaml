@@ -44,22 +44,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
       - name: Verify Build
+        id: verify
         uses: durandtibo/verify-uv-build-action@4c445c41820e38746caafdb34495b68cffac0833 # ratchet:durandtibo/verify-uv-build-action@v0.1.0
         with:
           package-name: feu
-          package-extra: ${{ matrix.package-extra }}
+          package-extras: ${{ matrix.package-extra }}
           package-dependencies: "packaging"
           dist-type: ${{ matrix.dist-type }}
       - name: Run package checks
         shell: bash
         env:
+          DIST_PATH: ${{ matrix.dist-type == 'wheel' && steps.verify.outputs.wheel-path || steps.verify.outputs.sdist-path }}
           PACKAGE_EXTRA: ${{ matrix.package-extra }}
-        run: |2
-
+        # The action installs the package in its own virtual environments, so
+        # the artifact it built is installed again to run the checks.
+        run: |
           set -euo pipefail
+          venv="$RUNNER_TEMP/package-checks"
+          uv venv --no-config "$venv"
+          uv pip install --no-config --python "$venv" "feu${PACKAGE_EXTRA:+[$PACKAGE_EXTRA]} @ file://$DIST_PATH"
           echo "🔍 Running package checks..."
-          python tests/package_checks.py --extra "$PACKAGE_EXTRA"
-
+          "$venv/bin/python" -I tests/package_checks.py --extra "$PACKAGE_EXTRA"
           echo "✅ Package checks passed"
 
   build-all:
@@ -78,27 +83,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
-      - name: Install uv and set the python version
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # ratchet:astral-sh/setup-uv@v10.4.2
-        with:
-          python-version: ${{ matrix.python-version }}
-          activate-environment: true
       - name: Verify Build
+        id: verify
         uses: durandtibo/verify-uv-build-action@4c445c41820e38746caafdb34495b68cffac0833 # ratchet:durandtibo/verify-uv-build-action@v0.1.0
         with:
           package-name: feu
-          package-extra: all
+          package-extras: all
           package-dependencies: "packaging"
           dist-type: ${{ matrix.dist-type }}
-          verify-sdist-extra: false
+          python-version: ${{ matrix.python-version }}
       - name: Run package checks
+        shell: bash
         env:
-          # The extras are not installed for the sdist (verify-sdist-extra: false)
+          DIST_PATH: ${{ matrix.dist-type == 'wheel' && steps.verify.outputs.wheel-path || steps.verify.outputs.sdist-path }}
+          # uv does not see the `all` extra of the sdist: it is added by a build
+          # hook and is missing from the static metadata of pyproject.toml.
           PACKAGE_EXTRA: ${{ matrix.dist-type == 'wheel' && 'all' || '' }}
-        run: |2
-
+        # The action installs the package in its own virtual environments, so
+        # the artifact it built is installed again to run the checks.
+        run: |
           set -euo pipefail
+          venv="$RUNNER_TEMP/package-checks"
+          uv venv --no-config "$venv"
+          uv pip install --no-config --python "$venv" "feu${PACKAGE_EXTRA:+[$PACKAGE_EXTRA]} @ file://$DIST_PATH"
           echo "🔍 Running package checks..."
-          python tests/package_checks.py --extra "$PACKAGE_EXTRA"
-
+          "$venv/bin/python" -I tests/package_checks.py --extra "$PACKAGE_EXTRA"
           echo "✅ Package checks passed"
