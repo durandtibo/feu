@@ -16,13 +16,11 @@ permissions: {}
 
 jobs:
   # Load the extras from pyproject.toml's [project.optional-dependencies],
-  # plus "all" to also test installing every extra at once.
+  # which includes "all" to also test installing every extra at once.
   get-extras:
     permissions:
       contents: read
     uses: ./.github/workflows/lib-get-package-extras.yaml
-    with:
-      extra-values: '["all"]'
 
   test:
     permissions:

@@ -10,7 +10,7 @@ name: Get Package Extras
 #     get-extras:
 #       uses: ./.github/workflows/lib-get-package-extras.yaml
 #       # with:
-#       #   extra-values: '[""]' # or '["all"]', to also test a non-package extra
+#       #   extra-values: '[""]' # to also test a non-package extra
 #
 #     test:
 #       needs: get-extras
@@ -24,7 +24,7 @@ on:
       extra-values:
         description: >
           JSON array of additional values to prepend to the extras read from
-          pyproject.toml (e.g. '[""]' or '["all"]').
+          pyproject.toml (e.g. '[""]').
         required: false
         type: string
         default: "[]"
