@@ -62,7 +62,7 @@ feu = "feu.__main__:main"
 [project.optional-dependencies]
 # uv reads the extras of a source distribution from this table, so `all` must be listed
 # here. The autoextras hook replaces it with the dependencies of the other extras.
-all = []
+all = ["feu[cli,git,requests,rich]"]
 cli = ["click >=8.1,<9.0"]
 git = ["gitpython >=3.1.41,<4.0"]
 requests = ["requests >=2.30.0,<3.0", "urllib3 >=2.0,<3.0"]

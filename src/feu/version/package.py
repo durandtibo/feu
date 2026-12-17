@@ -13,6 +13,8 @@ __all__ = [
     "fetch_versions",
 ]
 
+import tomllib
+from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 from packaging.utils import canonicalize_name
@@ -31,7 +33,6 @@ from feu.version.pyproject import read_pyproject_bounds
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Sequence
-    from pathlib import Path
 
     from feu.version.bound import PackageBounds
 
@@ -305,7 +306,9 @@ def fetch_package_versions(
 
     The dependencies are read from ``[project.dependencies]`` and
     ``[project.optional-dependencies.*]`` of the ``pyproject.toml``
-    file (not from the ``[dependency-groups.*]``). For each package,
+    file (not from the ``[dependency-groups.*]``). The project itself,
+    which an extra can reference (e.g. ``demo[cli]``), is ignored. For
+    each package,
     the latest version of each minor version at or above the lower
     bound is returned, or the latest version of each major version for
     the packages of ``major_only``.
@@ -339,7 +342,13 @@ def fetch_package_versions(
         ```
     """
     majors = {canonicalize_name(name) for name in major_only}
-    bounds = [b for b in read_pyproject_bounds(pyproject) if b.section.startswith("project.")]
+    data = tomllib.loads(Path(pyproject).read_text(encoding="utf-8"))
+    project = canonicalize_name(data.get("project", {}).get("name", ""))
+    bounds = [
+        b
+        for b in read_pyproject_bounds(pyproject)
+        if b.section.startswith("project.") and b.name != project
+    ]
     result = _fetch_versions_map(
         [b for b in bounds if b.name in majors], "major", include_lower_bound=include_lower_bound
     ) | _fetch_versions_map(

@@ -119,7 +119,7 @@ Write the versions to test of the dependencies of a project, from the bounds of 
 `[project.optional-dependencies]`, the output holds the latest stable version of each minor version
 at or above the lower bound (of each major version for the packages given with `--major-only`, which
 defaults to `packaging`), and the first stable version at or above the lower bound. The upper bound
-is not applied. The result is a JSON object, written to the standard output unless `--output` is
+is not applied. The project itself, which an extra can reference, is ignored. The result is a JSON object, written to the standard output unless `--output` is
 given:
 
 ```shell
