@@ -307,6 +307,16 @@ def test_fetch_package_versions_ignores_dependency_groups(pyproject: Path) -> No
         assert "pytest" not in fetch_package_versions(pyproject)
 
 
+def test_fetch_package_versions_ignores_the_project_itself(tmp_path: Path) -> None:
+    path = tmp_path / "pyproject.toml"
+    path.write_text(
+        '[project]\nname = "My_Demo"\ndependencies = ["numpy>=1.1.0"]\n\n'
+        '[project.optional-dependencies]\nall = ["my.demo[cli]"]\n'
+    )
+    with patched_versions():
+        assert fetch_package_versions(path) == {"numpy": ["1.1.0", "1.1.2", "2.0.3"]}
+
+
 def test_fetch_package_versions_include_lower_bound_false(pyproject: Path) -> None:
     with patched_versions():
         assert fetch_package_versions(pyproject, include_lower_bound=False)["numpy"] == [

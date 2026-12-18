@@ -131,3 +131,15 @@ def test_fetch_package_versions(tmp_path: Path) -> None:
     assert list(versions) == ["packaging", "requests"]
     assert versions["requests"][0] == "2.30.0"
     assert Version(versions["packaging"][0]) >= Version("22.0")
+
+
+@requests_available
+def test_fetch_package_versions_ignores_the_project_itself(tmp_path: Path) -> None:
+    """Test that a project which references itself in an extra is not
+    listed with its dependencies."""
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(
+        '[project]\nname = "feu"\n\n'
+        '[project.optional-dependencies]\nall = ["feu[cli]"]\ncli = ["click>=8.1"]\n'
+    )
+    assert list(fetch_package_versions(pyproject)) == ["click"]
