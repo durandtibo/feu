@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4839,7 +4839,9 @@ effect.</p>
         <p>Fetch the versions to test of the dependencies of a project.</p>
 <p>The dependencies are read from <code>[project.dependencies]</code> and
 <code>[project.optional-dependencies.*]</code> of the <code>pyproject.toml</code>
-file (not from the <code>[dependency-groups.*]</code>). For each package,
+file (not from the <code>[dependency-groups.*]</code>). The project itself,
+which an extra can reference (e.g. <code>demo[cli]</code>), is ignored. For
+each package,
 the latest version of each minor version at or above the lower
 bound is returned, or the latest version of each major version for
 the packages of <code>major_only</code>.</p>
@@ -4957,7 +4959,7 @@ above the lower bound of each package is included.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                  <code>TOMLDecodeError</code>
+                  <code><span title="tomllib.TOMLDecodeError">TOMLDecodeError</span></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -12247,7 +12249,9 @@ effect.</p>
         <p>Fetch the versions to test of the dependencies of a project.</p>
 <p>The dependencies are read from <code>[project.dependencies]</code> and
 <code>[project.optional-dependencies.*]</code> of the <code>pyproject.toml</code>
-file (not from the <code>[dependency-groups.*]</code>). For each package,
+file (not from the <code>[dependency-groups.*]</code>). The project itself,
+which an extra can reference (e.g. <code>demo[cli]</code>), is ignored. For
+each package,
 the latest version of each minor version at or above the lower
 bound is returned, or the latest version of each major version for
 the packages of <code>major_only</code>.</p>
@@ -12365,7 +12369,7 @@ above the lower bound of each package is included.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                  <code>TOMLDecodeError</code>
+                  <code><span title="tomllib.TOMLDecodeError">TOMLDecodeError</span></code>
             </td>
             <td>
               <div class="doc-md-description">
