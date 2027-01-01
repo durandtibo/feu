@@ -253,7 +253,8 @@ def _parse_bounds_from_spec(spec: str, section: str) -> PackageBounds:
 
     Args:
         spec: A PEP 508 dependency specifier string.
-        section: The section label to include in the returned ``PackageBounds``.
+        section: The section label to include in the returned
+            ``PackageBounds``.
 
     Returns:
         A ``PackageBounds`` instance for the given specifier.

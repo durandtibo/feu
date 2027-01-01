@@ -70,7 +70,7 @@ def _format_ranges(ranges: list[VersionRange]) -> str:
 
     Returns:
         A comma-separated ``"min - max"`` string for each range, or
-            ``"unsupported"`` if ``ranges`` is empty.
+        ``"unsupported"`` if ``ranges`` is empty.
     """
     if not ranges:
         return "[red]unsupported[/red]"

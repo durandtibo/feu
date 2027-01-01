@@ -111,7 +111,7 @@ def _escape_cell(text: str) -> str:
 
     Returns:
         The text with ``|`` escaped and the line breaks replaced by a
-            space.
+        space.
     """
     return text.replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
@@ -124,7 +124,7 @@ def _escape_annotation(text: str) -> str:
 
     Returns:
         The text with ``%``, carriage return and line feed escaped as
-            GitHub expects.
+        GitHub expects.
     """
     return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 

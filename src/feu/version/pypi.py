@@ -97,8 +97,8 @@ def _to_date(value: date | str) -> date:
     r"""Convert a date or ISO-formatted string to a ``date`` object.
 
     Args:
-        value: A ``date`` object or an ISO 8601 formatted string
-            e.g. ``'2024-01-01'``.
+        value: A ``date`` object or an ISO 8601 formatted string e.g.
+            ``'2024-01-01'``.
 
     Returns:
         The ``date`` object.
@@ -116,8 +116,8 @@ def _parse_upload_time(value: str | None) -> datetime | None:
     r"""Parse the ``upload-time`` of a file of the Simple API.
 
     Args:
-        value: The ISO 8601 time, e.g. ``"2017-05-03T20:58:46.547771Z"``,
-            or ``None``.
+        value: The ISO 8601 time, e.g.
+            ``"2017-05-03T20:58:46.547771Z"``, or ``None``.
 
     Returns:
         The time, in UTC, or ``None`` if ``value`` is empty.
@@ -135,7 +135,7 @@ def _file_version(filename: str) -> Version | None:
 
     Returns:
         The version, or ``None`` if the file name is not a wheel or a
-            source distribution file name (e.g. a legacy ``.egg``).
+        source distribution file name (e.g. a legacy ``.egg``).
     """
     try:
         if filename.endswith(".whl"):
@@ -150,13 +150,13 @@ def _parse_project(name: str, document: Mapping[str, Any]) -> PypiProject:
 
     Args:
         name: The canonical project name.
-        document: The JSON document of the Simple API (PEP 691 and
-            PEP 700).
+        document: The JSON document of the Simple API (PEP 691 and PEP
+            700).
 
     Returns:
         The project. The versions that are not PEP 440 versions and the
-            files that are neither wheels nor source distributions are
-            skipped.
+        files that are neither wheels nor source distributions are
+        skipped.
     """
     parsed: dict[Version, str] = {}
     for text in document.get("versions", []):

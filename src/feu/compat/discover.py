@@ -202,8 +202,8 @@ def _is_tag_compatible(tag: WheelTag, wanted: WheelTag, requires_python: str | N
 
     Returns:
         ``True`` if the wheel is compatible. A pure-Python wheel is
-            compatible with every platform when ``requires_python``
-            allows the wanted Python version.
+        compatible with every platform when ``requires_python`` allows
+        the wanted Python version.
     """
     if tag.os is not None and tag.os != wanted.os:
         return False
@@ -295,7 +295,7 @@ def _companion_tags(
 
     Returns:
         The tags of the companion release. The set is empty if the
-            companion release is unknown.
+        companion release is unknown.
     """
     if companion_tags is None:
         return set()
@@ -316,7 +316,7 @@ def _default_judge(
 
     Returns:
         A function that indicates if a release is compatible with a
-            wanted platform.
+        wanted platform.
     """
     has_pure_python_wheel = any(tag.python_version is None for t in tags.values() for tag in t)
     requires_python = fetch_pypi_requires_python(pkg_name) if has_pure_python_wheel else {}
@@ -348,7 +348,7 @@ def _companion_judge(
 
     Returns:
         A function that indicates if a release is compatible with a
-            wanted platform.
+        wanted platform.
     """
     companion_tags: dict[str, set[WheelTag]] | None = None
     effective: dict[str, set[WheelTag]] = {}

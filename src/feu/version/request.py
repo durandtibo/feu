@@ -142,7 +142,7 @@ def _padded_release(version: Version, length: int) -> tuple[int, ...]:
 
     Returns:
         The release segment of ``version``, padded with zeros to at
-            least ``length`` items.
+        least ``length`` items.
     """
     release = version.release
     return release + (0,) * (length - len(release))

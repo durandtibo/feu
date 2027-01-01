@@ -77,8 +77,8 @@ def _is_valid_time(value: object) -> bool:
         value: The value to check.
 
     Returns:
-        ``True`` if the value is a finite number greater than zero
-            (a boolean is not a number here), otherwise ``False``.
+        ``True`` if the value is a finite number greater than zero (a
+        boolean is not a number here), otherwise ``False``.
     """
     return (
         isinstance(value, int | float)
@@ -193,7 +193,7 @@ def _get_time(benchmark: dict[str, Any], kind: str, stat: str) -> float | None:
 
     Returns:
         The time in seconds, or ``None`` if the entry has no time (only
-            for the ``import`` kind).
+        for the ``import`` kind).
 
     Raises:
         KeyError: If the ``benchmark`` kind entry has no ``stats`` or
@@ -284,7 +284,7 @@ def _get_machine(storage: Path, path: Path) -> str:
 
     Returns:
         The directory of the file relative to the storage, or an empty
-            string if the file is directly in the storage.
+        string if the file is directly in the storage.
     """
     relative = path.parent.relative_to(storage).as_posix()
     return "" if relative == "." else relative
