@@ -195,8 +195,8 @@ def _fetch_versions_map(
     r"""Fetch the latest major or minor versions of several packages.
 
     Args:
-        packages: The bounds of the packages. If a package appears
-            more than once, the last entry wins.
+        packages: The bounds of the packages. If a package appears more
+            than once, the last entry wins.
         group: ``"major"`` or ``"minor"``.
         include_lower_bound: See ``fetch_latest_versions``.
 

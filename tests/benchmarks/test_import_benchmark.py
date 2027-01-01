@@ -48,7 +48,7 @@ def run_import(statement: str) -> dict[str, float]:
 
     Returns:
         The import time and the number of loaded modules, measured
-            inside the interpreter.
+        inside the interpreter.
     """
     code = CODE.format(statement=statement)
     result = subprocess.run(  # noqa: S603

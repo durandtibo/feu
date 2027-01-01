@@ -117,9 +117,9 @@ _PKG_VERSION = click.option(
 def target_options(function: F) -> F:
     r"""Add the options that define the target of a command.
 
-    The target is the current environment, except the Python version
-    and the free-threaded flag that can be chosen. The platform is
-    always the current one.
+    The target is the current environment, except the Python version and
+    the free-threaded flag that can be chosen. The platform is always
+    the current one.
 
     Args:
         function: The command function. It receives ``python_version``
@@ -151,8 +151,8 @@ def cli(*, verbose: bool) -> None:
     r"""Implement the main entrypoint, which groups the commands.
 
     Args:
-        verbose: If ``True``, log the executed commands on the
-            standard error.
+        verbose: If ``True``, log the executed commands on the standard
+            error.
 
     Example:
         ```console
@@ -208,17 +208,17 @@ def install(
 
     Args:
         pkg_name: The package name e.g. ``'pandas'``.
-        pkg_version: The version request of the package to install:
-            an exact version, a wildcard (e.g. ``'2.*'``) or an empty
+        pkg_version: The version request of the package to install: an
+            exact version, a wildcard (e.g. ``'2.*'``) or an empty
             string for the latest version.
         pkg_extras: Optional package extra dependencies, separated by
             commas e.g. ``'dev,doc'``. An empty string means no extra.
-        installer_name: The package installer name to use to install
-            the packages.
+        installer_name: The package installer name to use to install the
+            packages.
         installer_args: Optional arguments to pass to the package
             installer, as a single string e.g. ``'--upgrade'``. It is
-            split once with ``shlex.split``. The valid arguments
-            depend on the package installer.
+            split once with ``shlex.split``. The valid arguments depend
+            on the package installer.
 
     Raises:
         click.UsageError: If an argument is invalid.
@@ -260,11 +260,11 @@ def find_closest_version(
     Args:
         pkg_name: The package name.
         pkg_version: The package version request to check.
-        python_version: The python version. If not provided, the
-            current python version is used.
-        free_threaded: Whether the target is a free-threaded build.
-            If not provided, the current interpreter's free-threaded
-            status is used.
+        python_version: The python version. If not provided, the current
+            python version is used.
+        free_threaded: Whether the target is a free-threaded build. If
+            not provided, the current interpreter's free-threaded status
+            is used.
 
     Raises:
         click.UsageError: If an argument is invalid.
@@ -299,20 +299,20 @@ def check_valid_version(
     r"""Print if a package version is valid for a target.
 
     ``True`` is printed and the exit status is ``0`` if the version
-    request is valid. Otherwise ``False`` is printed and the exit
-    status is ``1``. An exact version of a package that has no data is
-    valid, whereas a wildcard or an empty request of such a package is
-    not (see ``feu.compat.is_valid_version``). The exit status is ``2``
-    if the version request is malformed.
+    request is valid. Otherwise ``False`` is printed and the exit status
+    is ``1``. An exact version of a package that has no data is valid,
+    whereas a wildcard or an empty request of such a package is not (see
+    ``feu.compat.is_valid_version``). The exit status is ``2`` if the
+    version request is malformed.
 
     Args:
         pkg_name: The package name.
         pkg_version: The package version request to check.
-        python_version: The python version. If not provided, the
-            current python version is used.
-        free_threaded: Whether the target is a free-threaded build.
-            If not provided, the current interpreter's free-threaded
-            status is used.
+        python_version: The python version. If not provided, the current
+            python version is used.
+        free_threaded: Whether the target is a free-threaded build. If
+            not provided, the current interpreter's free-threaded status
+            is used.
 
     Raises:
         click.UsageError: If an argument is invalid.
@@ -373,8 +373,8 @@ def package_versions(pyproject: str, output: str | None, major_only: tuple[str, 
         pyproject: The ``pyproject.toml`` file.
         output: The JSON file to write, or ``None`` for the standard
             output.
-        major_only: The packages for which only the major versions
-            are kept.
+        major_only: The packages for which only the major versions are
+            kept.
 
     Example:
         ```console

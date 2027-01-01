@@ -128,8 +128,7 @@ def _parse(version: str | None) -> Version | None:
 
 
 class UnsupportedVersionError(Exception):
-    r"""Raised when no package version is compatible with a given
-    target.
+    r"""Raised when no package version is compatible with a given target.
 
     Example:
         ```pycon
@@ -260,7 +259,7 @@ class CompatRegistry:
 
         Returns:
             ``True`` if versions are registered for the package, or if
-                the package has ranges and a version source is set.
+            the package has ranges and a version source is set.
         """
         return name in self._versions or (self._version_source is not None and name in self._state)
 
@@ -271,9 +270,9 @@ class CompatRegistry:
             name: The canonical package name. Its data must be loaded.
 
         Returns:
-            The registered versions if there are some, else the
-                versions of the source (if the package has ranges),
-                else an empty tuple. In PEP 440 order.
+            The registered versions if there are some, else the versions
+            of the source (if the package has ranges), else an empty
+            tuple. In PEP 440 order.
         """
         if name in self._versions:
             return self._versions[name]
@@ -443,16 +442,15 @@ class CompatRegistry:
         r"""Indicate if a registered target applies to a lookup target.
 
         Args:
-            entry_target: The registered target. Its ``os`` and
-                ``arch`` act as wildcards when they are ``None``.
-            lookup: The target to look up. Its ``os`` and ``arch``
-                act as wildcards when they are ``None`` ("any
-                platform").
+            entry_target: The registered target. Its ``os`` and ``arch``
+                act as wildcards when they are ``None``.
+            lookup: The target to look up. Its ``os`` and ``arch`` act
+                as wildcards when they are ``None`` ("any platform").
 
         Returns:
             ``True`` if ``python_version`` and ``free_threaded`` are
-                equal, and each of ``os`` and ``arch`` is ``None`` in
-                ``entry_target``, ``None`` in ``lookup`` or equal.
+            equal, and each of ``os`` and ``arch`` is ``None`` in
+            ``entry_target``, ``None`` in ``lookup`` or equal.
         """
         if entry_target.python_version != lookup.python_version:
             return False
@@ -474,8 +472,8 @@ class CompatRegistry:
             entry_target: The registered target.
 
         Returns:
-            The number of non-``None`` fields among ``os`` and
-                ``arch``, i.e. ``0``, ``1`` or ``2``.
+            The number of non-``None`` fields among ``os`` and ``arch``,
+            i.e. ``0``, ``1`` or ``2``.
         """
         return (entry_target.os is not None) + (entry_target.arch is not None)
 
@@ -488,8 +486,8 @@ class CompatRegistry:
 
         Returns:
             The union of the ranges, sorted by ascending minimum
-                version. Two ranges that overlap (the bounds are
-                inclusive) are merged into one.
+            version. Two ranges that overlap (the bounds are inclusive)
+            are merged into one.
         """
         parsed = sorted(
             ((_parse(r.min), _parse(r.max), r) for r in ranges),
@@ -519,8 +517,7 @@ class CompatRegistry:
 
         Returns:
             The union of the ranges of the most specific entries
-                matching ``target``, or ``None`` if no entry
-                matches.
+            matching ``target``, or ``None`` if no entry matches.
         """
         name = canonicalize_name(pkg_name)
         self._ensure_loaded(name)
@@ -682,8 +679,8 @@ class CompatRegistry:
 
         Returns:
             The requested version if it is valid or if the package is
-                not configured for the target, otherwise the nearest
-                range boundary, as it was registered.
+            not configured for the target, otherwise the nearest range
+            boundary, as it was registered.
 
         Raises:
             UnsupportedVersionError: If no package version is valid
@@ -738,9 +735,9 @@ class CompatRegistry:
             target: The compatibility target.
 
         Returns:
-            ``True`` if valid for any registered range or
-                unconfigured, ``False`` otherwise, including when no
-                package version is valid for the given target.
+            ``True`` if valid for any registered range or unconfigured,
+            ``False`` otherwise, including when no package version is
+            valid for the given target.
         """
         if self.is_unsupported(pkg_name=pkg_name, target=target):
             return False
@@ -856,8 +853,7 @@ class CompatRegistry:
                 unconstrained.
 
         Returns:
-            ``True`` if ``version`` is in a range, otherwise
-                ``False``.
+            ``True`` if ``version`` is in a range, otherwise ``False``.
         """
         return any(
             (min_version is None or min_version <= version)
@@ -877,9 +873,9 @@ class CompatRegistry:
             target: The compatibility target.
 
         Returns:
-            ``""`` if the package is not configured for the target or
-                if a range is open, otherwise the highest upper bound,
-                as it was registered.
+            ``""`` if the package is not configured for the target or if
+            a range is open, otherwise the highest upper bound, as it
+            was registered.
 
         Raises:
             UnsupportedVersionError: If no package version is valid

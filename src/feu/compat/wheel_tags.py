@@ -74,12 +74,13 @@ def _parse_platform(platform_tag: str) -> tuple[_Platform, ...]:
     r"""Map a platform tag to ``(os, arch)`` pairs.
 
     Args:
-        platform_tag: The platform tag, e.g. ``"manylinux_2_17_x86_64"``.
+        platform_tag: The platform tag, e.g.
+            ``"manylinux_2_17_x86_64"``.
 
     Returns:
         The ``(os, arch)`` pairs. A ``macosx_*_universal2`` wheel runs
-            on both architectures. The tuple is empty for a platform
-            that is out of scope. ``any`` gives ``(None, None)``.
+        on both architectures. The tuple is empty for a platform that is
+        out of scope. ``any`` gives ``(None, None)``.
     """
     if platform_tag in _FIXED_PLATFORMS:
         return _FIXED_PLATFORMS[platform_tag]
@@ -100,9 +101,9 @@ def _parse_python(interpreter: str) -> tuple[bool, str | None]:
         interpreter: The interpreter tag, e.g. ``"cp312"`` or ``"py3"``.
 
     Returns:
-        A pair ``(in_scope, python_version)``. ``in_scope`` is
-            ``False`` for an interpreter other than CPython and
-            pure Python. The version is ``None`` for pure Python.
+        A pair ``(in_scope, python_version)``. ``in_scope`` is ``False``
+        for an interpreter other than CPython and pure Python. The
+        version is ``None`` for pure Python.
     """
     if match := _CPYTHON_PATTERN.fullmatch(interpreter):
         return True, f"3.{match.group(1)}"

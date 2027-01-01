@@ -80,13 +80,11 @@ def _skipif_marks(
 
     Args:
         is_available: Whether the dependency is available.
-        display_name: The dependency name displayed in the skip
-            reason.
+        display_name: The dependency name displayed in the skip reason.
 
     Returns:
-        The mark that skips the test if the dependency is not
-            available, and the mark that skips the test if the
-            dependency is available.
+        The mark that skips the test if the dependency is not available,
+        and the mark that skips the test if the dependency is available.
     """
     return (
         pytest.mark.skipif(not is_available, reason=f"Requires {display_name}"),

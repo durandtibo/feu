@@ -52,7 +52,7 @@ def _target_key(target: Target) -> tuple[Version, bool, str, str]:
 
     Returns:
         The key ``(python, free_threaded, os, arch)``, the Python
-            version being compared as a version (``3.9 < 3.10``).
+        version being compared as a version (``3.9 < 3.10``).
     """
     return (
         Version(target.python_version),

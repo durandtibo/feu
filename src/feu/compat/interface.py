@@ -193,8 +193,8 @@ def get_compatible_versions(
     *,
     registry: CompatRegistry | None = None,
 ) -> list[str]:
-    r"""Get the known versions that are valid for a target and satisfy
-    a version request, using the default registry.
+    r"""Get the known versions that are valid for a target and satisfy a
+    version request, using the default registry.
 
     Args:
         pkg_name: The package name (e.g., ``"numpy"``).

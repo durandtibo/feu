@@ -127,8 +127,8 @@ def _is_within(request: VersionRequest, lower: Version, upper: Version) -> bool:
 
     Returns:
         ``True`` if every version that satisfies the request is in the
-            interval. A wildcard that straddles a bound and the latest
-            request are not within.
+        interval. A wildcard that straddles a bound and the latest
+        request are not within.
     """
     if request.exact is not None:
         return lower <= request.exact < upper
